@@ -26,9 +26,9 @@ Vi arbetar med Kanban. Motiveringen och reglerna för flödet står i projektkor
 ## Teamet
 
 | Namn | Roll i projektet |
-
+| ---- | ---------------- |
 |Albert Filipovic| Titel |
+|Hampus Kullberg| Maskot |
+|Johan Persson| Titel |
 |Kevin Henriksson| Titel |
 |Ronja Lindström| Titel |
-|Johan Persson| Titel |
-|Hampus Kullberg| Maskot |
