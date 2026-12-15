@@ -1,14 +1,16 @@
 name: CI
+on: [push, pull_request]
 
-on:
-  pull_request:
-  push:
-    branches: [main]
-    
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - name: Kontrollera att sidan har en rubrik
-        run: grep "<h1>" index.html
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx html-validate "**/*.html"
+      - run: npx stylelint "**/*.css"
+      - run: npx eslint .
+      - run: node --test
