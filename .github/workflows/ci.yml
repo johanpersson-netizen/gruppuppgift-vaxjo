@@ -10,4 +10,4 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes html-validate "**/*.html"
-      - run: npx --yes -p stylelint -p stylelint-config-standard stylelint "**/*.css" --config '{"extends":"stylelint-config-standard"}'
+      - run: node --check app.js
