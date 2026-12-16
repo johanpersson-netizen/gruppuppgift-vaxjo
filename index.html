@@ -18,5 +18,22 @@
 
 <!-- Steg 3: lista under formuläret -->
 <ul id="kundLista"></ul>
+
+<h2>Ny bokning</h2>
+<form id="bokningForm">
+  <label>Kund
+    <select name="kundId" id="kundVal" required></select>
+  </label>
+  <label>Frisör
+    <select name="frisor" required>
+      <option value="">Välj frisör</option>
+      <option>Frisör 1</option>
+      <option>Frisör 2</option>
+    </select>
+  </label>
+  <label>Datum <input name="datum" type="date" required></label>
+  <label>Tid <input name="tid" type="time" min="09:00" max="17:00" required></label>
+  <button>Boka</button>
+</form>
 </body>
 </html>
