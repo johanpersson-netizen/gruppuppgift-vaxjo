@@ -47,6 +47,16 @@ bokningForm.addEventListener('submit', (event) => {
   event.preventDefault(); // stoppar att sidan laddas om
 
   const bokningar = JSON.parse(localStorage.getItem('bokningar')) || [];
+
+  let isBooked = false;
+
+bokningar.forEach(element => {
+    if (element.tid === bokningForm.tid.value && element.datum === bokningForm.datum.value && element.frisor === bokningForm.frisor.value) {
+        isBooked = true;
+        alert('Denna tid är redan bokad.');
+    }
+});
+    if (!isBooked) {
   bokningar.push({
     id: crypto.randomUUID(),
     kundId: bokningForm.kundId.value, // kundens id, inte namnet
@@ -56,4 +66,6 @@ bokningForm.addEventListener('submit', (event) => {
   });
   localStorage.setItem('bokningar', JSON.stringify(bokningar));
   bokningForm.reset();
+    }
 });
+
