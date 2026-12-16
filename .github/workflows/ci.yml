@@ -10,4 +10,4 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes html-validate "**/*.html"
-      - run: node --check app.js
+      - run: node --check script.js
