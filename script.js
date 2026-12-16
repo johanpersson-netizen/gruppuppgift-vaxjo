@@ -13,3 +13,17 @@ form.addEventListener('submit', (event) => {
   localStorage.setItem('kunder', JSON.stringify(kunder));
   form.reset();
 });
+
+function visaKunder() {
+  const kunder = JSON.parse(localStorage.getItem('kunder')) || [];
+  const lista = document.querySelector('#kundLista');
+  lista.innerHTML = ''; // töm listan så inget visas dubbelt
+
+  for (const kund of kunder) {
+    const li = document.createElement('li');
+    li.textContent = `${kund.namn}, ${kund.telefon}, ${kund.epost}`;
+    lista.append(li);
+  }
+}
+
+visaKunder(); // visa sparade kunder när sidan laddas
