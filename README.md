@@ -27,8 +27,8 @@ Vi arbetar med Kanban. Motiveringen och reglerna för flödet står i projektkor
 
 | Namn | Roll i projektet |
 | ---- | ---------------- |
-|Albert Filipovic| Titel |
-|Hampus Kullberg| Maskot |
-|Johan Persson| Titel |
-|Kevin Henriksson| Titel |
-|Ronja Lindström| Titel |
+|Albert Filipovic| Äger Prioriteringen o Håller flödet i möterna |
+|Hampus Kullberg| Maskot , Äger Prioriteringen o Håller flödet i möterna |
+|Johan Persson| Äger Prioriteringen o Håller flödet i möterna  |
+|Kevin Henriksson| Äger Prioriteringen o Håller flödet i möterna  |
+|Ronja Lindström| Äger Prioriteringen o Håller flödet i möterna  |
