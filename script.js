@@ -27,3 +27,33 @@ function visaKunder() {
 }
 
 visaKunder(); // visa sparade kunder när sidan laddas
+
+function visaKundVal() {
+  const kunder = JSON.parse(localStorage.getItem('kunder')) || [];
+  const val = document.querySelector('#kundVal');
+  val.innerHTML = ''; // töm så inget visas dubbelt
+  val.add(new Option('Välj kund', ''));
+
+  for (const kund of kunder) {
+    val.add(new Option(kund.namn + ', ' + kund.telefon, kund.id));
+  }
+}
+
+visaKundVal(); // fyll listan när sidan laddas
+
+const bokningForm = document.querySelector('#bokningForm');
+
+bokningForm.addEventListener('submit', (event) => {
+  event.preventDefault(); // stoppar att sidan laddas om
+
+  const bokningar = JSON.parse(localStorage.getItem('bokningar')) || [];
+  bokningar.push({
+    id: crypto.randomUUID(),
+    kundId: bokningForm.kundId.value, // kundens id, inte namnet
+    frisor: bokningForm.frisor.value,
+    datum: bokningForm.datum.value,
+    tid: bokningForm.tid.value
+  });
+  localStorage.setItem('bokningar', JSON.stringify(bokningar));
+  bokningForm.reset();
+});
