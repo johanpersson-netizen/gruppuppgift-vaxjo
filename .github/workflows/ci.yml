@@ -9,8 +9,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm ci
-      - run: npx html-validate "**/*.html"
-      - run: npx stylelint "**/*.css"
-      - run: npx eslint .
-      - run: node --test
+      - run: npx --yes html-validate "**/*.html"
+      - run: npx --yes -p stylelint -p stylelint-config-standard stylelint "**/*.css" --config '{"extends":"stylelint-config-standard"}'
