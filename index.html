@@ -10,10 +10,10 @@
     <!-- Steg 1: Registrera kund (klistra in i index.html) -->
 <h2>Registrera kund</h2>
 <form id="kundForm">
-  <label>Namn <input name="namn" required></label>
+  <label>Namn <input name="namn" required type="text"></label>
   <label>Telefon <input name="telefon" type="tel" required></label>
   <label>E-post <input name="epost" type="email" required></label>
-  <button>Spara kund</button>
+  <button type="submit">Spara kund</button>
 </form>
 
 <!-- Steg 3: lista under formuläret -->
@@ -33,7 +33,7 @@
   </label>
   <label>Datum <input name="datum" type="date" required></label>
   <label>Tid <input name="tid" type="time" min="09:00" max="17:00" required></label>
-  <button>Boka</button>
+  <button type="submit">Boka</button>
 </form>
 </body>
 </html>
