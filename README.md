@@ -1,4 +1,4 @@
-# Luddig, ett dokumentationssystem.
+# Luddig, ett dokumentationssystem. .
 
 Ett bokningssystem åt Hårresande AB. <En mening om vad systemet gör för salongen.>
 
