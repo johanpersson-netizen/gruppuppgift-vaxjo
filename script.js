@@ -61,6 +61,7 @@ bokningar.forEach(element => {
     id: crypto.randomUUID(),
     kundId: bokningForm.kundId.value, // kundens id, inte namnet
     frisor: bokningForm.frisor.value,
+    behandling: bokningForm.behandling.value,
     datum: bokningForm.datum.value,
     tid: bokningForm.tid.value
   });
