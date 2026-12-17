@@ -1,6 +1,6 @@
-# Luddig, ett dokumentationssystem.
+# Luddig, ett Bokningsystem
 
-Ett bokningssystem åt Hårresande AB. <En mening om vad systemet gör för salongen.>
+Ett bokningssystem åt Hårresande AB för att boka kunder till deras behandlningar.
 
 ## Länkar
 
@@ -17,11 +17,6 @@ Vi arbetar med Kanban. Motiveringen och reglerna för flödet står i projektkor
 - mergad via pull request
 - pipelinen är grön
 - acceptance criteria är uppfyllda
-- <det ni lägger till själva>
-
-## Kom igång
-
-<Hur man hämtar repot, installerar och startar systemet på sin egen dator.>
 
 ## Teamet
 
