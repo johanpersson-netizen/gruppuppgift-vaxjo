@@ -70,3 +70,8 @@ bokningar.forEach(element => {
     }
 });
 
+let datum = document.querySelector('#datum');
+
+datum.addEventListener('change', (event) => {
+
+})
