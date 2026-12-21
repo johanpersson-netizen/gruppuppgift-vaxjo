@@ -1,3 +1,5 @@
+// Priset bestäms här, utifrån behandlingens namn
+const priser = { 'Klippning': 350, 'Färgning': 900, 'Permanent': 1200, 'Tvätt & Fön': 100 };
 const form = document.querySelector('#kundForm');
 
 form.addEventListener('submit', (event) => {
@@ -12,6 +14,8 @@ form.addEventListener('submit', (event) => {
   });
   localStorage.setItem('kunder', JSON.stringify(kunder));
   form.reset();
+  visaKunder(); // visa nya kunden direkt
+  visaKundVal();
 });
 
 function visaKunder() {
@@ -67,11 +71,97 @@ bokningar.forEach(element => {
   });
   localStorage.setItem('bokningar', JSON.stringify(bokningar));
   bokningForm.reset();
+  visaBokningar();
+  uppdateraPass(); // nollställ passlistan efter tömt formulär
     }
 });
 
-let datum = document.querySelector('#datum');
+// Gör redan bokade pass oklickbara för vald dag och frisör
+function uppdateraPass() {
+  const bokningar = JSON.parse(localStorage.getItem('bokningar')) || [];
 
-datum.addEventListener('change', (event) => {
+  for (const option of bokningForm.tid.options) {
+    // some() blir true om någon bokning har samma datum, frisör och pass
+    option.disabled = bokningar.some((b) =>
+      b.datum === bokningForm.datum.value &&
+      b.frisor === bokningForm.frisor.value &&
+      b.tid === option.value
+    );
+  }
+}
 
-})
+bokningForm.datum.addEventListener('change', uppdateraPass);
+bokningForm.frisor.addEventListener('change', uppdateraPass);
+
+// Skapar en rad för en bokning. Används både i "Idag" och i "Bokningar".
+function skapaRad(bokning, bokningar, kunder) {
+  const kund = kunder.find((k) => k.id === bokning.kundId);
+  const li = document.createElement('li');
+  // pass 1 = 10:00, pass 2 = 11:00 osv.
+  li.textContent = `${bokning.datum} kl ${9 + Number(bokning.tid)}:00, ${kund.namn}, ${bokning.frisor}, ${bokning.behandling} ${priser[bokning.behandling]} kr `;
+
+  const knapp = document.createElement('button');
+  knapp.textContent = bokning.betald ? 'Betald' : 'Obetald';
+  knapp.className = bokning.betald ? 'betald' : 'obetald'; // grön eller röd i style.css
+  knapp.addEventListener('click', () => {
+    bokning.betald = !bokning.betald; // flippar mellan betald och obetald
+    localStorage.setItem('bokningar', JSON.stringify(bokningar));
+    visaBokningar(); // rita om så färg och text uppdateras
+  });
+  li.append(knapp);
+  return li;
+}
+
+function visaBokningar() {
+  const bokningar = JSON.parse(localStorage.getItem('bokningar')) || [];
+  const kunder = JSON.parse(localStorage.getItem('kunder')) || [];
+  const lista = document.querySelector('#bokningLista');
+  lista.innerHTML = ''; // töm så inget visas dubbelt
+
+  for (const bokning of bokningar) {
+    lista.append(skapaRad(bokning, bokningar, kunder));
+  }
+
+  const idag = new Date().toLocaleDateString('sv-SE'); // ger formatet ÅÅÅÅ-MM-DD, samma som datumfältet
+  const dagens = bokningar.filter((b) => b.datum === idag);
+  dagens.sort((a, b) => a.tid - b.tid); // dagens bokningar i tidsordning
+
+  const dagensLista = document.querySelector('#dagensLista');
+  dagensLista.innerHTML = '';
+  for (const bokning of dagens) {
+    dagensLista.append(skapaRad(bokning, bokningar, kunder));
+  }
+
+  const betalda = dagens.filter((b) => b.betald);
+
+  let summa = 0;
+  for (const b of betalda) {
+    summa += priser[b.behandling];
+  }
+
+  let total = 0;
+  for (const b of dagens) {
+    total += priser[b.behandling];
+  }
+
+  document.querySelector('#summering').textContent =
+    `${dagens.length} bokningar, ${betalda.length} betalda. Inbetalt ${summa} kr av totalt ${total} kr.`;
+}
+
+visaBokningar();
+
+// Flikar: visar en sektion i taget
+const flikar = document.querySelectorAll('nav button');
+const sektioner = document.querySelectorAll('main section');
+
+for (const flik of flikar) {
+  flik.addEventListener('click', () => {
+    for (const sektion of sektioner) {
+      sektion.hidden = sektion.id !== flik.dataset.view; // dölj alla utom den valda
+    }
+    for (const f of flikar) {
+      f.removeAttribute('aria-current');
+    }
+    flik.setAttribute('aria-current', 'page'); // markerar vald flik
+  });
+}

@@ -1,62 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hårresande AB</title>
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Steg 1: Registrera kund (klistra in i index.html) -->
-<h2>Registrera kund</h2>
-<form id="kundForm">
-  <label>Namn <input name="namn" required type="text"></label>
-  <label>Telefon <input name="telefon" type="tel" required></label>
-  <label>E-post <input name="epost" type="email" required></label>
-  <button type="submit">Spara kund</button>
-</form>
+<header>
+  <h1>Hårresande AB</h1>
+  <nav>
+    <button type="button" data-view="idag" aria-current="page">Idag</button>
+    <button type="button" data-view="bokningar">Bokningar</button>
+    <button type="button" data-view="kunder">Kunder</button>
+    <button type="button" data-view="boka">Ny bokning</button>
+  </nav>
+</header>
 
-<!-- Steg 3: lista under formuläret -->
-<ul id="kundLista"></ul>
+<main>
+  <section id="idag">
+    <h2>Dagens bokningar</h2>
+    <p id="summering"></p>
+    <ul id="dagensLista"></ul>
+  </section>
 
-<h2>Ny bokning</h2>
-<form id="bokningForm">
-  <label>Kund
-    <select name="kundId" id="kundVal" required></select>
-  </label>
-  <label>Frisör </label>
-    <select name="frisor" required>
-      <option value="">Välj frisör</option>
-      <option>Britt-Marie</option>
-      <option>Ronny</option>
-      <option>Kim</option>
-      <option>Laila</option>
-    </select>
+  <section id="bokningar" hidden>
+    <h2>Alla bokningar</h2>
+    <ul id="bokningLista"></ul>
+  </section>
 
-    <label>Behalndling</label>
-    <select name="behandling" id="Behandlingar" required>
-        <option value="">Välj behandling</option>
-        <option value="350">Klippning 350:-</option>
-        <option value="900">Färgning 900:-</option>
-        <option value="1200">Permanent 1200:-</option>
-        <option value="Tvätt &amp; Fön">Tvätt &amp; Fön</option>
-    </select>
+  <section id="kunder" hidden>
+    <h2>Registrera kund</h2>
+    <form id="kundForm">
+      <label>Namn <input name="namn" required type="text"></label>
+      <label>Telefon <input name="telefon" type="tel" required></label>
+      <label>E-post <input name="epost" type="email" required></label>
+      <button type="submit">Spara kund</button>
+    </form>
 
-    <label>Datum <input name="datum" type="date" id="datum" required></label>
-    <label>Pass</label>
-    <select name="tid" id="pass" required>
-        <option value="">Välj Pass</option>
-        <option value="1">10:00-11:00</option>
-        <option value="2">11:00-12:00</option>
-        <option value="3">12:00-13:00</option>
-        <option value="4">13:00-14:00</option>
-        <option value="5">14:00-15:00</option>
-        <option value="6">15:00-16:00</option>
-        <option value="7">16:00-17:00</option>
-        <option value="8">17:00-18:00</option>
-    </select>
+    <h2>Kunder</h2>
+    <ul id="kundLista"></ul>
+  </section>
 
-  <button type="submit">Boka</button>
-</form>
+  <section id="boka" hidden>
+    <h2>Ny bokning</h2>
+    <form id="bokningForm">
+      <label>Kund
+        <select name="kundId" id="kundVal" required></select>
+      </label>
+      <label>Frisör
+        <select name="frisor" required>
+          <option value="">Välj frisör</option>
+          <option>Britt-Marie</option>
+          <option>Ronny</option>
+          <option>Kim</option>
+          <option>Laila</option>
+        </select>
+      </label>
+      <label>Behandling
+        <select name="behandling" id="Behandlingar" required>
+          <option value="">Välj behandling</option>
+          <option>Klippning</option>
+          <option>Färgning</option>
+          <option>Permanent</option>
+          <option>Tvätt &amp; Fön</option>
+        </select>
+      </label>
+      <label>Datum <input name="datum" type="date" id="datum" required></label>
+      <label>Pass
+        <select name="tid" id="pass" required>
+          <option value="">Välj pass</option>
+          <option value="1">10:00-11:00</option>
+          <option value="2">11:00-12:00</option>
+          <option value="3">12:00-13:00</option>
+          <option value="4">13:00-14:00</option>
+          <option value="5">14:00-15:00</option>
+          <option value="6">15:00-16:00</option>
+          <option value="7">16:00-17:00</option>
+          <option value="8">17:00-18:00</option>
+        </select>
+      </label>
+      <button type="submit">Boka</button>
+    </form>
+  </section>
+</main>
+
 </body>
 </html>
