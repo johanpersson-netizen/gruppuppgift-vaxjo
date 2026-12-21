@@ -1,4 +1,64 @@
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
 h1 {
-    font-family: Arial, sans-serif;
     font-weight: bold;
+}
+
+/* flikarna på en rad */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* vald flik */
+nav button[aria-current="page"] {
+    font-weight: bold;
+}
+
+/* varje fält på egen rad */
+label {
+    display: block;
+    margin-top: 8px;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: 4px 8px;
+}
+
+form button {
+    margin-top: 12px;
+}
+
+li {
+    border-bottom: 1px solid #ccc;
+    padding: 6px 0;
+}
+
+li button {
+    margin-left: 8px;
+}
+
+#summering {
+    font-weight: bold;
+}
+
+/* betalstatus: färg plus text, så det syns även utan färgseende */
+.betald {
+    background: #0a7a3d;
+    color: white;
+}
+
+.obetald {
+    background: #b3261e;
+    color: white;
 }
