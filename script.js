@@ -1,5 +1,5 @@
 // Priset bestäms här, utifrån behandlingens namn
-const priser = { 'Klippning': 350, 'Färgning': 900, 'Permanent': 1200, 'Tvätt & Fön': 100 };
+const priser = { 'Klippning': 350, 'Färgning': 900, 'Permanent': 1200, 'Tvätt & Fön': 100, 'Skäggtrimning': 250, 'Slingor': 800 };
 const form = document.querySelector('#kundForm');
 
 form.addEventListener('submit', (event) => {
