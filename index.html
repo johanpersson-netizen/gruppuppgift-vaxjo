@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Hårresande AB</title>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -24,15 +24,38 @@
   <label>Kund
     <select name="kundId" id="kundVal" required></select>
   </label>
-  <label>Frisör
+  <label>Frisör </label>
     <select name="frisor" required>
       <option value="">Välj frisör</option>
-      <option>Frisör 1</option>
-      <option>Frisör 2</option>
+      <option>Britt-Marie</option>
+      <option>Ronny</option>
+      <option>Kim</option>
+      <option>Laila</option>
     </select>
-  </label>
-  <label>Datum <input name="datum" type="date" required></label>
-  <label>Tid <input name="tid" type="time" min="09:00" max="17:00" required></label>
+
+    <label>Behalndling</label>
+    <select name="behandling" id="Behandlingar" required>
+        <option value="">Välj behandling</option>
+        <option value="350">Klippning 350:-</option>
+        <option value="900">Färgning 900:-</option>
+        <option value="1200">Permanent 1200:-</option>
+        <option value="Tvätt &amp; Fön">Tvätt &amp; Fön</option>
+    </select>
+
+    <label>Datum <input name="datum" type="date" id="datum" required></label>
+    <label>Pass</label>
+    <select name="tid" id="pass" required>
+        <option value="">Välj Pass</option>
+        <option value="1">10:00-11:00</option>
+        <option value="2">11:00-12:00</option>
+        <option value="3">12:00-13:00</option>
+        <option value="4">13:00-14:00</option>
+        <option value="5">14:00-15:00</option>
+        <option value="6">15:00-16:00</option>
+        <option value="7">16:00-17:00</option>
+        <option value="8">17:00-18:00</option>
+    </select>
+
   <button type="submit">Boka</button>
 </form>
 </body>
